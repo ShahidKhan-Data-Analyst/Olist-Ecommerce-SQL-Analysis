@@ -32,9 +32,9 @@ All monetary amounts are in Brazilian reais (BRL). Product sales mean the sum of
 - **Payments:** credit cards accounted for **78.46%** of payment value on delivered orders. Order-level reconciliation flagged **299** of **96,477** comparable orders with an absolute difference greater than R$ 0.01.
 - **Repeat purchasing:** only **3.00%** of customers with delivered orders had more than one delivered order in the observed period. This is an observed repeat-purchase metric, not a lifetime retention rate.
 
-![Monthly sales and review-score comparison](docs/Key_Insights.png)
+![Monthly sales and review-score comparison](Key_Insights.png)
 
-See the [detailed business findings and recommendations](docs/Business_Findings.md) for the underlying counts, metric definitions, limitations and proposed actions.
+See the [detailed business findings and recommendations](Business_Findings.md) for the underlying counts, metric definitions, limitations and proposed actions.
 
 ## Dataset
 
@@ -58,9 +58,9 @@ The original dataset also contains geolocation data, which is outside the scope 
 
 The database contains six enforced foreign-key relationships and one optional product-category lookup. Composite primary keys are used for item positions, payment sequences and review/order pairs to preserve appropriate granularity.
 
-![Entity relationship diagram of the eight-table MySQL schema](docs/ER_Diagram.png)
+![Entity relationship diagram of the eight-table MySQL schema](ER_Diagram.png)
 
-The [editable Mermaid source](docs/ER_Diagram.mmd) is included. Category translation is a logical lookup rather than an enforced foreign key, so a missing translation does not exclude a product from sales analysis.
+The [editable Mermaid source](ER_Diagram.mmd) is included. Category translation is a logical lookup rather than an enforced foreign key, so a missing translation does not exclude a product from sales analysis.
 
 ## SQL skills demonstrated
 
@@ -98,6 +98,7 @@ The [editable Mermaid source](docs/ER_Diagram.mmd) is included. Category transla
 
 ```text
 Olist-Ecommerce-SQL-Analysis/
+├── .gitignore
 ├── 01_customers_setup_and_validation.sql
 ├── 02_orders_setup_and_validation.sql
 ├── 03_products.sql
@@ -107,12 +108,11 @@ Olist-Ecommerce-SQL-Analysis/
 ├── 07_product_category_name_translation.sql
 ├── 08_order_reviews_setup_and_validation.sql
 ├── 09_business_analysis.sql
-├── README.md
-└── docs/
-    ├── ER_Diagram.png
-    ├── ER_Diagram.mmd
-    ├── Key_Insights.png
-    └── Business_Findings.md
+├── Business_Findings.md
+├── ER_Diagram.mmd
+├── ER_Diagram.png
+├── Key_Insights.png
+└── README.md
 ```
 
 ## How to reproduce
