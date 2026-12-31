@@ -1,0 +1,7 @@
+# Local source files and database exports are not part of this repository.
+data/
+*.csv
+*.mwb
+*.mwb.bak
+.DS_Store
+Thumbs.db
