@@ -1,0 +1,71 @@
+erDiagram
+    customers ||..o{ orders : "customer_id FK"
+    orders ||--o{ order_items : "order_id FK"
+    orders ||--o{ order_payments : "order_id FK"
+    orders ||--o{ order_reviews : "order_id FK"
+    products ||..o{ order_items : "product_id FK"
+    sellers ||..o{ order_items : "seller_id FK"
+    product_category_name_translation |o..o{ products : "optional lookup, no FK"
+    customers {
+        char customer_id PK "CHAR(32)"
+        char customer_unique_id "CHAR(32)"
+        char customer_zip_code_prefix "CHAR(5)"
+        varchar customer_city "VARCHAR(32)"
+        char customer_state "CHAR(2)"
+    }
+    orders {
+        char order_id PK "CHAR(32)"
+        char customer_id FK "CHAR(32)"
+        varchar order_status "VARCHAR(20)"
+        datetime order_purchase_timestamp
+        datetime order_approved_at
+        datetime order_delivered_carrier_date
+        datetime order_delivered_customer_date
+        datetime order_estimated_delivery_date
+    }
+    products {
+        char product_id PK "CHAR(32)"
+        varchar product_category_name "VARCHAR(100)"
+        int product_name_lenght
+        int product_description_lenght
+        int product_photos_qty
+        decimal product_weight_g "DECIMAL(10,2)"
+        decimal product_length_cm "DECIMAL(10,2)"
+        decimal product_height_cm "DECIMAL(10,2)"
+        decimal product_width_cm "DECIMAL(10,2)"
+    }
+    order_payments {
+        char order_id PK, FK "CHAR(32)"
+        int payment_sequential PK
+        varchar payment_type "VARCHAR(30)"
+        int payment_installments
+        decimal payment_value "DECIMAL(12,2)"
+    }
+    order_reviews {
+        char review_id PK "CHAR(32)"
+        char order_id PK, FK "CHAR(32)"
+        int review_score
+        text review_comment_title
+        text review_comment_message
+        datetime review_creation_date
+        datetime review_answer_timestamp
+    }
+    order_items {
+        char order_id PK, FK "CHAR(32)"
+        int order_item_id PK
+        char product_id FK "CHAR(32)"
+        char seller_id FK "CHAR(32)"
+        datetime shipping_limit_date
+        decimal price "DECIMAL(12,2)"
+        decimal freight_value "DECIMAL(12,2)"
+    }
+    product_category_name_translation {
+        varchar product_category_name PK "VARCHAR(100)"
+        varchar product_category_name_english "VARCHAR(100)"
+    }
+    sellers {
+        char seller_id PK "CHAR(32)"
+        char seller_zip_code_prefix "CHAR(5)"
+        varchar seller_city "VARCHAR(100)"
+        char seller_state "CHAR(2)"
+    }
